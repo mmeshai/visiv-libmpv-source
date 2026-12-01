@@ -22,18 +22,25 @@ Questions: support@visiv.tv
 |---|---|---|
 | 1.0.0 – 1.0.2 | mpv 0.41.0, FFmpeg 8.1.3, OpenSSL 3.5.9, built 2026-10-17 | [`libmpv-20261017-v0.41.0`](../../releases/tag/libmpv-20261017-v0.41.0) |
 | – (published, never shipped: replaced before 1.1.0) | mpv 0.41.0, FFmpeg 8.1 (branch release/8.1 after 8.1.3), OpenSSL 3.5.9, built 2026-11-08 | [`libmpv-20261108-v0.41.0`](../../releases/tag/libmpv-20261108-v0.41.0) |
-| from 1.1.0 | mpv 0.41.0 with backports, FFmpeg 8.1 (branch release/8.1 after 8.1.3) with 160 backports from FFmpeg master, OpenSSL 3.5.9, built 2026-11-14 | [`libmpv-20261114-v0.41.0`](../../releases/tag/libmpv-20261114-v0.41.0) |
+| 1.1.0 – 1.1.x | mpv 0.41.0 with backports, FFmpeg 8.1 (branch release/8.1 after 8.1.3) with 160 backports from FFmpeg master, OpenSSL 3.5.9, built 2026-11-14 | [`libmpv-20261114-v0.41.0`](../../releases/tag/libmpv-20261114-v0.41.0) |
+| from 1.2.0 | mpv 0.41.0 with backports, FFmpeg 8.1.4 with 30 patches (own changes and backports from FFmpeg master), only the filters visiv uses, OpenSSL 3.5.9, built 2026-12-01 | [`libmpv-20261201-v0.41.0`](../../releases/tag/libmpv-20261201-v0.41.0) |
 
 The DLL inside visiv 1.0.0 – 1.0.2: SHA-256 `6e071dc45b7cc6933ba64a647928825f7e18724bae83fe876275c05440898175`, 62 034 446 bytes.
 The DLL of 2026-11-08: SHA-256 `597958de120165f041c25c7e39067452d9a84f312562dd0434a15eaf1f93a888`, 53 622 798 bytes.
-The DLL inside visiv from 1.1.0: SHA-256 `78a83889754f2244cba57a6c5156642362b2664a7a3ca3d313e2bc5042489e70`, 52 078 606 bytes. It adds
+The DLL inside visiv 1.1.0 – 1.1.x: SHA-256 `78a83889754f2244cba57a6c5156642362b2664a7a3ca3d313e2bc5042489e70`, 52 078 606 bytes. It adds
 security fixes from upstream to the build of 2026-11-08 (FFmpeg `packages/ffmpeg-0018` … `ffmpeg-0179`, the last one an HLS seek fix, mpv `mpv-0002` …
 `mpv-0007`, FreeType, zlib-ng and libunibreak `freetype2-0001` …, `zlib-0001` …, `libunibreak-0001`, each with its origin in
 the header) and builds OpenSSL without certificate compression (no brotli, zstd or zlib in OpenSSL). Since the build of 2026-11-08
-FFmpeg contains only the decoders, demuxers, protocols and parsers an IPTV player needs (an allow-list; see the recipe
-changes «Decoder/Demuxer/Protokolle nur nach Positivliste» and «endgueltiger Neubau vor dem Flight 1.1.0» in
+FFmpeg contains only the decoders, demuxers, protocols and parsers an IPTV player needs, and since the build of
+2026-12-01 only the 16 filters visiv and mpv use (an allow-list; see the recipe changes «Decoder/Demuxer/Protokolle nur
+nach Positivliste», «endgueltiger Neubau vor dem Flight 1.1.0» and «lavfi-Filter nur nach Positivliste» in
 `recipe-changes/`), and FFmpeg carries backports from FFmpeg master for WebVTT subtitles in HLS plus one own change
 (`packages/ffmpeg-0007` … `ffmpeg-0011` in the recipe, each with its origin in the header).
+The DLL inside visiv from 1.2.0: SHA-256 `4c66e2e7695c8bf5374e9db9bda91281d60fd2770028cc261d468f360ff693a8`, 46 736 398 bytes.
+FFmpeg is now the release n8.1.4, which already contains 147 of the 179 FFmpeg patches of 2026-11-14; the remaining
+30 are `packages/ffmpeg-0001` … `ffmpeg-0030` in the recipe (own HTTP, HLS and WebVTT changes and backports from FFmpeg
+master that 8.1.4 does not contain yet, each with its origin in the header). FFmpeg's filters are limited to the 16
+that visiv and mpv use (recipe change «lavfi-Filter nur nach Positivliste»). All other components are unchanged.
 
 The release [`libmpv-20260930-v0.41.0`](../../releases/tag/libmpv-20260930-v0.41.0) contains the same sources and
 the same recipe; that DLL was built in a different folder and is not part of any published visiv version. The DLL of
@@ -54,7 +61,7 @@ One archive `visiv-libmpv-source-<release>.tar` (the files inside are already co
 | `sources/winmd-0f1eae3bfa63.bundle` | git bundle of microsoft/winmd at the commit C++/WinRT pins (fetched while building the C++/WinRT generator) |
 | `sources/windows-rs-1445e73254b1-Windows.winmd` | Windows metadata from microsoft/windows-rs (input of the C++/WinRT headers), with its MIT/Apache licences |
 | `mpv-winbuild-cmake-visiv-<commit>.tar.xz` | the build recipe: shinchiro/mpv-winbuild-cmake at `05a60b3` plus our changes; all source patches are in its `packages/` folder |
-| `recipe-changes/` | our changes to the recipe as a patch series (licence configuration without GPL parts, FFmpeg/mpv backports, OpenSSL 3.5 LTS; the FFmpeg allow-list of decoders, demuxers and protocols since `libmpv-20261102-v0.41.0` and of parsers since `libmpv-20261107-v0.41.0`, FreeType 2.15.0, HarfBuzz 15.1.0, mpv without JavaScript, in `libmpv-20261108-v0.41.0` the three FFmpeg security backports `ffmpeg-0012`…`0017` and a header fix of these patches, and in `libmpv-20261114-v0.41.0` (changes 0012–0014) the security backports `ffmpeg-0018`…`0179` with the HLS seek fix `caa3fa6af0`, `mpv-0002`…`0007`, FreeType, zlib-ng and libunibreak and OpenSSL without brotli/zstd/zlib) |
+| `recipe-changes/` | our changes to the recipe as a patch series (licence configuration without GPL parts, FFmpeg/mpv backports, OpenSSL 3.5 LTS; the FFmpeg allow-list of decoders, demuxers and protocols since `libmpv-20261102-v0.41.0` and of parsers since `libmpv-20261107-v0.41.0`, FreeType 2.15.0, HarfBuzz 15.1.0, mpv without JavaScript, in `libmpv-20261108-v0.41.0` the three FFmpeg security backports `ffmpeg-0012`…`0017` and a header fix of these patches, in `libmpv-20261114-v0.41.0` (changes 0012–0014) the security backports `ffmpeg-0018`…`0179` with the HLS seek fix `caa3fa6af0`, `mpv-0002`…`0007`, FreeType, zlib-ng and libunibreak and OpenSSL without brotli/zstd/zlib, and in `libmpv-20261201-v0.41.0` (changes 0015–0016) FFmpeg n8.1.4 with `ffmpeg-0001`…`0030` and the allow-list of FFmpeg filters) |
 | `offline/` | `ExternalProject.cmake` from CMake v3.31.6 (the recipe downloads it at configure time) and CMake's licence |
 | `manifest.tsv` | package, repository URL, upstream commit, archive, file counts, sparse-checkout patterns |
 | `build-offline.sh` | rebuilds `libmpv-2.dll` from these files without network access |
@@ -63,8 +70,8 @@ One archive `visiv-libmpv-source-<release>.tar` (the files inside are already co
 ## Rebuilding
 
 Tested on Ubuntu 24.04 (WSL2) with network access disabled (`unshare -rn`), on 2026-10-17 from the release
-`libmpv-20261017-v0.41.0`, on 2026-11-08 from the release `libmpv-20261108-v0.41.0` and on 2026-11-14 from the release
-`libmpv-20261114-v0.41.0`, each in a new, empty folder: the rebuilt DLL has the same exports, the same imports and the same embedded FFmpeg and mpv
+`libmpv-20261017-v0.41.0`, on 2026-11-08 from the release `libmpv-20261108-v0.41.0`, on 2026-11-14 from the release
+`libmpv-20261114-v0.41.0` and on 2026-12-01 from the release `libmpv-20261201-v0.41.0`, each in a new, empty folder: the rebuilt DLL has the same exports, the same imports and the same embedded FFmpeg and mpv
 configuration as the shipped one (apart from the build folder). The copy of this README inside a release archive
 can be older; follow the steps here.
 
@@ -112,15 +119,15 @@ patch series** as the Windows DLL of the same date, without the Windows parts, p
 
 | visiv for Android | libmpv.so | Download (release) |
 |---|---|---|
-| from the first version | mpv 0.41.0 and FFmpeg 8.1 with the same backports as the Windows build of 2026-11-14, OpenSSL 3.5.9, NDK r28c, built 2026-11-14 | `libmpv-android-20261114-v0.41.0` – follows (published here before the first Android version of visiv is released) |
+| from the first version | mpv 0.41.0 and FFmpeg 8.1.4 with the same patches as the Windows build of 2026-12-01, OpenSSL 3.5.9, NDK r28c, built 2026-12-01 | [`libmpv-android-20261201-v0.41.0`](../../releases/tag/libmpv-android-20261201-v0.41.0) |
 
-SHA-256 of the files that the first Android version will ship (release `libmpv-android-20261114-v0.41.0`, follows):
+SHA-256 of the files that the first Android version will ship (release `libmpv-android-20261201-v0.41.0`):
 
 | File | SHA-256 | Bytes |
 |---|---|---|
-| `arm64-v8a/libmpv.so` | `956198f2b662d5dd575f627b973ccc541096d133e666fb18b9a1eb929f9dfc8c` | 28 976 352 |
+| `arm64-v8a/libmpv.so` | `c73373bf74a7b44673f5829d02672b8f3fc34facde34025dded065cd3315415e` | 25 301 568 |
 | `arm64-v8a/libmediakitandroidhelper.so` | `fa138d35d6067d3ac2336769e740118ebf6df5f053e42a41930d1f33a1da1dce` | 334 536 |
-| `armeabi-v7a/libmpv.so` | `8832b123d6300163e3f9dd0db2f4a24ca703c9d1ecfd47afa85672b8ceabbbdb` | 24 707 912 |
+| `armeabi-v7a/libmpv.so` | `7e2f80664224541cc4142e9f30df6f06460d891c93611757a617802e3a75e415` | 21 782 288 |
 | `armeabi-v7a/libmediakitandroidhelper.so` | `7969c50307e501e0c336261a649a177078ccf4cb56b81c58375afd1aed96046f` | 192 504 |
 
 **Contents of an Android release:** one archive `visiv-libmpv-source-libmpv-android-<date>-v0.41.0.tar`. Unpacked it

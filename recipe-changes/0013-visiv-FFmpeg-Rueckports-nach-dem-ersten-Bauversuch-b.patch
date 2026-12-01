@@ -1,7 +1,7 @@
 From 140867c18df9b5f3be6622a355d7db39f20006cd Mon Sep 17 00:00:00 2001
 From: mpvbuild <mpvbuild@localhost>
 Date: Fri, 13 Nov 2026 15:13:35 +0100
-Subject: [PATCH 13/14] visiv: FFmpeg-Rueckports nach dem ersten Bauversuch
+Subject: [PATCH 13/16] visiv: FFmpeg-Rueckports nach dem ersten Bauversuch
  berichtigt - 0018-0177: ohne f9d289020/bba9bf7e7/8b003c660 (Stelle fehlt in
  8.1, mit -C1 falsch platziert), mit 7de69e952c (Voraussetzung) und eigener
  Anpassung avpriv_exif_decode_ifd

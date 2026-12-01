@@ -1,7 +1,7 @@
 From b8092fe960d2171a3497d8f740e97b44300eb0ea Mon Sep 17 00:00:00 2001
 From: mpvbuild <mpvbuild@localhost>
 Date: Fri, 13 Nov 2026 14:40:12 +0100
-Subject: [PATCH 12/14] visiv: gemeinsamer Neubau Windows + Android
+Subject: [PATCH 12/16] visiv: gemeinsamer Neubau Windows + Android
  (13.11.2026) - FFmpeg-Rueckports 0018-0178, mpv 0002-0007,
  FreeType/zlib-ng/libunibreak-Rueckports, OpenSSL ohne brotli/zstd/zlib
  (E-R1..E-R4)

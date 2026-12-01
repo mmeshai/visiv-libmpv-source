@@ -1,0 +1,48 @@
+From af01b0fbfb0e4e60aa3c055e68c89bb21ed278c2 Mon Sep 17 00:00:00 2001
+From: mpvbuild <mpvbuild@localhost>
+Date: Tue, 1 Dec 2026 00:00:00 +0000
+Subject: [PATCH 16/16] visiv: lavfi-Filter nur nach Positivliste (D-2, Fable
+ 0851 E-1): 16 Filter nach Messung mit der DLL 20261114; Bitstream-Filter
+ unveraendert
+
+---
+ packages/ffmpeg.cmake | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/packages/ffmpeg.cmake b/packages/ffmpeg.cmake
+index 4b67d4c..5ff62e3 100644
+--- a/packages/ffmpeg.cmake
++++ b/packages/ffmpeg.cmake
+@@ -78,6 +78,29 @@ ExternalProject_Add(ffmpeg
+         --enable-muxer=mp4
+         --enable-muxer=mov
+         --enable-network
++        # visiv 01.12.2026 (D-2, Fable 0851 E-1 / 23.11. a3): lavfi-Filter nur nach Positivliste. Gemessen mit der
++        # DLL 20261114 (vo=null, Filtergraph im mpv-Log): Nachtmodus/Boost/Limiter = abuffer, abuffersink, aresample
++        # (von FFmpeg eingefuegt), acompressor, volume, alimiter; Zeilensprung = buffer, buffersink, bwdif (mpv
++        # f_auto_filters.c:144), scale (FFmpeg fuegt es ein: bwdif nimmt kein NV12 der Kopie aus d3d11va/MediaCodec);
++        # mpv-Rueckfall ohne drehende/spiegelnde Ausgabe: rotate, vflip; zur Sicherheit format, aformat, null, anull.
++        # mpv-eigen (kein lavfi): scaletempo2, drop, d3d11vpp. Bitstream-Filter bleiben alle (nicht gemessen).
++        --disable-filters
++        --enable-filter=abuffer
++        --enable-filter=abuffersink
++        --enable-filter=buffer
++        --enable-filter=buffersink
++        --enable-filter=aresample
++        --enable-filter=scale
++        --enable-filter=acompressor
++        --enable-filter=volume
++        --enable-filter=alimiter
++        --enable-filter=bwdif
++        --enable-filter=rotate
++        --enable-filter=vflip
++        --enable-filter=format
++        --enable-filter=aformat
++        --enable-filter=null
++        --enable-filter=anull
+         # visiv 02.11.2026 (Entscheid 13A, Bericht FFmpeg-CVE-Pruefung): nur was IPTV braucht.
+         # Begruendung je Eintrag: visiv third_party/libmpv/DECODER-LISTE.md (gemeinsame Vorgabe Windows/Android).
+         --disable-decoders
+-- 
+2.43.0
+

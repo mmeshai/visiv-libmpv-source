@@ -1,7 +1,7 @@
 From bbb86bff13c9fc98d12fc81585df1b04ee23f276 Mon Sep 17 00:00:00 2001
 From: mpvbuild <mpvbuild@localhost>
 Date: Sat, 14 Nov 2026 00:00:00 +0000
-Subject: [PATCH 14/14] visiv: Neubau 20261114 (H7) - FFmpeg-Reihe 0018-0179:
+Subject: [PATCH 14/16] visiv: Neubau 20261114 (H7) - FFmpeg-Reihe 0018-0179:
  caa3fa6af0 (HLS-Seek vor den Anfang) neu als 0179, 7de69e952c vor 2fca0a73e,
  EXIF-Anpassung geteilt (Fable FN-1)
 
